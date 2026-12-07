@@ -1,22 +1,34 @@
-# A/E/U-logg – Team Hästarna
+# A/E/U logg  
 
-## Evidence (fakta som går att kontrollera)
+## 2. Evidence
 
-| ID | Påstående | Källa | Status |
-|----|-----------|-------|--------|
-| E-001 | MediNova är en svensk specialistvårdgivare med cirka 60 medarbetare. | Boiler Room, bild 2 | Verified |
-| E-002 | MediNova har delvis outsourcad IT och leverantörer med access till systemen. | Boiler Room, bild 2 och 14 | Verified |
+Registrera material som faktiskt stödjer en observation. Bedöm källans tillförlitlighet och bevarandet av spårbarhet.
 
-## Assumptions (antaganden som inte är bekräftade)
+| Evidence ID | Observation | Källa / plats | Insamlad av / datum | Tillförlitlighet | Relaterade ID | Kommentar |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| E-001 | Klientbriefen anger outsourcad IT-drift. | MediNova card, avsnitt 1 | Edvin · 2026-12-07 | Medel | A02, U-003 | Behöver kompletteras med ansvarsfördelning. |
+| E-002 | Patientportal · elektroniska patientjournaler | MediNova | Ludvig · 2026-12-07 | Hög | A-002 | Verifierades av klienten |
+| | | | | | | |
+| | | | | | | |
 
-| ID | Antagande | Varför vi tror det | Hur vi verifierar | Status |
-|----|-----------|--------------------|-------------------|--------|
-| A-001 | IT-leverantören har fjärråtkomst med adminbehörighet. | Outsourcad IT och leverantörsaccess nämns. | Fråga klienten på intervjun. | Open |
-| A-002 | Patientjournalerna lagras i molnet, inte lokalt. | Vanligt för mindre vårdgivare med extern IT. | Fråga klienten på intervjun. | Open |
+*\*Första raden är ett exempel och kan tas bort.*
 
-## Unknowns (frågor vi behöver svar på)
+## 3. Assumptions
 
-| ID | Fråga | Varför det spelar roll | Vem kan svara | Status |
-|----|-------|------------------------|---------------|--------|
-| U-001 | Vilken IT-leverantör används, och exakt vilken access har den? | Visar en viktig trust boundary. | Klientrepresentant | Open |
-| U-002 | Vilka tjänster är mest verksamhetskritiska? | Styr vad vi skyddar först. | Klientrepresentant | Open |
+Dokumentera den tolkning teamet använder tills bättre information finns. Antagandet ska kunna verifieras, avfärdas eller revideras.
+
+| Assumption ID | Antagande | Grund / relaterad evidens | Säkerhet | Konsekvens om fel | Verifieringsmetod | Ägare / status |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| A-001 | IT-leverantören administrerar Entra ID. | E-001 och klientbrief | Låg | Fel ansvarig kontaktas vid incident. | Klientfråga och avtal/RACI. | Team Hästarna · Open |
+| A-002 | MediNovas alla tjänster är kritiska | Patientportal/E-002 | Hög | Om fel kontaktas IT-leverantör | Avtal | Team Hästarna · Open |
+| | | | | | | |
+| | | | | | | |  
+
+## 4. Unknowns-logg
+
+Formulera informationsluckan som en konkret fråga. Beskriv varför svaret behövs och hur teamet tänker få fram det.
+
+| Unknown ID | Fråga / informationslucka | Varför svaret behövs | Prioritet | Informationsägare / källa | Deadline | Utfall / relaterad evidens |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| U-001 | Är MFA obligatorisk för administratörer? | Påverkar hotanalys och incidentbedömning. | Hög | MediNova / IT-leverantör | 2026-12-07 | Open |
+| U-002 | Vem och hur ingriper vid avbrott? | Kritisk information vid larm | Hög | MediNova/IT-leverantör | 2026-12-07 | Open |  
