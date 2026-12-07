@@ -1,0 +1,60 @@
+name: Auto assign reviewer
+
+on:
+  pull_request_target:
+    types: [opened, ready_for_review]
+    branches: [main]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  reviewer:
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Select random reviewer
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: |
+          set -euo pipefail
+
+          members=(
+            "jesperthomsen-git"
+            "Stefan-Antovic"
+            "edvin-pihl"
+            "LudvigAlm"
+          )
+
+          eligible=()
+          known=false
+
+          for member in "${members[@]}"; do
+            if [[ "${member,,}" == "${AUTHOR,,}" ]]; then
+              known=true
+            else
+              eligible+=("$member")
+            fi
+          done
+
+          if [[ "$known" != true ]]; then
+            exit 0
+          fi
+
+          existing=$(gh pr view "$PR_NUMBER" \
+            --repo "$GITHUB_REPOSITORY" \
+            --json reviewRequests,reviews \
+            --jq '(.reviewRequests | length) + (.reviews | length)')
+
+          if [[ "$existing" -ne 0 ]]; then
+            exit 0
+          fi
+
+          selected=${eligible[$RANDOM % ${#eligible[@]}]}
+
+          gh pr edit "$PR_NUMBER" \
+            --repo "$GITHUB_REPOSITORY" \
+            --add-reviewer "$selected"
