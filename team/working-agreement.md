@@ -29,6 +29,31 @@ Vi fattar beslut demokratiskt och respekterar varandras åsikter.
 - Varje pull request beskriver vad som ändrats och varför.
 - Individuella övningar och arbetsanteckningar stannar på respektive branch, om de inte behövs för projektet eller examinationen.
 
+## GitHub – Föreslaget arbetsflöde
+
+### Personligt arbete
+- Varje gruppmedlem behåller sin personliga branch.
+- Personliga anteckningar och övningar stannar där.
+
+### Gemensamt projektarbete
+1. Skapa eller välj en Issue.
+2. Tilldela en ansvarig.
+3. Skapa en tillfällig uppgiftsbranch från `main`.
+4. Genomför arbetet och committa ändringarna.
+5. Skapa en PR till `main` och koppla den till Issuen.
+6. Låt en annan gruppmedlem granska ändringarna.
+7. Merga efter godkännande.
+8. Ta bort den tillfälliga branchen.
+
+### Spårbarhet
+Issue → Ansvarig → Commits → PR → Granskare → Done.
+
+### Automatisering
+GitHub Actions tilldelar ansvariga och granskare automatiskt. Manuella tilldelningar respekteras. Funktionstester återstår.
+
+### Beslut
+Förslaget diskuteras och godkänns av gruppen innan Working Agreement uppdateras.
+
 ## AI-användning
 
 Relevant AI-användning dokumenteras i `ai/ai-use-log.md`. Varje gruppmedlem ansvarar för att verifiera AI:s förslag och kunna motivera sina egna slutsatser.
