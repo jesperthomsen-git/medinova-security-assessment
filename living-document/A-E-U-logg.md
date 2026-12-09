@@ -55,7 +55,7 @@ Registrera material som faktiskt stödjer en observation. Bedöm källans tillf�
 
 | Evidence ID | Observation | Källa / plats | Insamlad av / datum | Tillförlitlighet | Relaterade ID | Kommentar |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| E-001 | Klientbriefen anger outsourcad IT-drift. | MediNova card, avsnitt 1 | Edvin · 2026-12-07 | Medel | A02, U-003 | Behöver kompletteras med ansvarsfördelning. |
+| E-001 | Klientbriefen anger outsourcad IT-drift. | MediNova card, avsnitt 1 | Edvin · 2026-12-07 | Medel | A-001 | Behöver kompletteras med ansvarsfördelning. |
 | E-002 | Patientportal · elektroniska patientjournaler | MediNova | Ludvig · 2026-12-07 | Hög | A-002 | Verifierades av klienten |
 | | | | | | | |
 | | | | | | | |
