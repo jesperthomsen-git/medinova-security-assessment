@@ -1,0 +1,37 @@
+name: Auto assign issues
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+
+jobs:
+  assign:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Assign random team member
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          if [ "$(gh issue view "$ISSUE_NUMBER" \
+            --repo "$GITHUB_REPOSITORY" \
+            --json assignees --jq '.assignees | length')" -ne 0 ]; then
+            exit 0
+          fi
+
+          members=(
+            "jesperthomsen-git"
+            "Stefan-Antovic"
+            "edvin-pihl"
+            "LudvigAlm"
+          )
+
+          selected=${members[$RANDOM % ${#members[@]}]}
+
+          gh issue edit "$ISSUE_NUMBER" \
+            --repo "$GITHUB_REPOSITORY" \
+            --add-assignee "$selected"
