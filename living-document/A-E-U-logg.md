@@ -57,7 +57,11 @@ Registrera material som faktiskt stödjer en observation. Bedöm källans tillf�
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | E-001 | Klientbriefen anger outsourcad IT-drift. | MediNova card, avsnitt 1 | Edvin · 2026-12-07 | Medel | A-001 | Behöver kompletteras med ansvarsfördelning. |
 | E-002 | Patientportal · elektroniska patientjournaler | MediNova | Ludvig · 2026-12-07 | Hög | A-002 | Verifierades av klienten |
-| | | | | | | |
+| E-003 | Medinova behöver diagnostikutrustning för att genomföra undersökningar. | MediNova, Workshop 1 9/12 | Jesper 2026-12-09 | Medel | A-003 | Behöver klargöras vilka undersökningar som kan fortsätta utan nätverksanslutning. |
+| E-004 | MediNova behöver anslutningar till betalsystemet och Försäkringskassan för administrativa flöden. | MediNova, Workshop 1 9/12 | Edvin 2026-12-09 | Medel | A-004 | Behöver klargöras vilka arbetsuppgifter som påverkas om respektive anslutning bryts. |
+| E-005 | Vårdpersonalen behöver journalsystemet för att kunna läsa medicinska uppgifter, exempelvis om patienters allergier. | MediNova, Workshop 1 9/12 | Edvin 2026-12-09 | Medel | E-002/A-005 | Om allergiuppgifter saknas kan personalen fatta fel vårdbeslut. I ett allvarligt fall kan följden bli livshotande. |
+| E-006 | Patientportalen används för bokning och för att patienter ska kunna kontakta mottagningen och få hjälp. | MediNova, Workshop 1 9/12 | Edvin 2026-12-09 | Medel | E-002/A-005/A-006 | Ett avbrott kan försvåra kontakten med mottagningen och försena medicinska bedömningar. |
+| E-007 | Enligt diskussionen på Zoom kan ett avbrott i bokningssystemet hindra patienter från att boka tider. | MediNova, Workshop 1 9/12 | Edvin 2026-12-09 | Medel | E-006/A-006 | Behöver klargöras om mottagningen kan ta emot och hantera bokningar manuellt under ett avbrott. |
 | | | | | | | |
 
 *\*Första raden är ett exempel och kan tas bort.*
@@ -70,10 +74,13 @@ Dokumentera den tolkning teamet använder tills bättre information finns. Antag
 
 | Assumption ID | Antagande | Grund / relaterad evidens | Säkerhet | Konsekvens om fel | Verifieringsmetod | Ägare / status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| A-001 | IT-leverantören administrerar Entra ID. | E-001 och klientbrief | Låg | Fel ansvarig kontaktas vid incident. | Klientfråga och avtal/RACI. | Team Hästarna · Open |
-| A-002 | MediNovas alla tjänster är kritiska | Patientportal/E-002 | Hög | Om fel kontaktas IT-leverantör | Avtal | Team Hästarna · Open |
-| | | | | | | |
-| | | | | | | |
+| A-001 | IT-leverantören administrerar Entra ID. | E-001 och klientbrief | Låg | Fel ansvarig kontaktas vid incident. | Klientfråga och avtal/RACI. | Team Hästarna · Granskad |
+| A-002 | MediNovas alla tjänster är kritiska | Patientportal/E-002 | Hög | Om fel kontaktas IT-leverantör | Avtal | Team Hästarna · Pågår |
+| A-003 | Utan diagnostik kan inte MediNova utföra sitt arbete | E-003 | Medel | Feldiagnostik kan försvåra arbetet | Loggningar av diagnostik | Team Hästarna / Granskad |
+| A-004 | Utan ett betalsystem kan inte MediNova ta emot betalningar | E-003/E-004 | Hög | Vid fel kontaktas IT-leverantör | Betalningar går igenom utan avbrott | Team Hästarna / Pågår |
+| A-005 | Vårdpersonalen ska kunna läsa den medicinska journalen | E-003/E-005 | Medel | Personalen behöver fråga klienten vid fel och information samlas in långsammare | Både personal och klient ska kunna läsa sin journal | Team Hästarna / Granskad |
+| A-006 | Det ska finnas en typ av portal för klienter ska kunna komma åt att boka sina tider | E-004/E-005/E-006/E-007 | Medel | Tider kan inte bokas lätt av klienten och måste ringa in för att boka tid | Kan klienten och kliniken logga in på portalen? | Team Hästarna / Granskad |
+| | | | | | | Team Hästarna |
 
 *\*Första raden är ett exempel och kan tas bort.*
 
@@ -85,8 +92,10 @@ Formulera informationsluckan som en konkret fråga. Beskriv varför svaret behö
 
 | Unknown ID | Fråga / informationslucka | Varför svaret behövs | Prioritet | Informationsägare / källa | Deadline | Utfall / relaterad evidens |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| U-001 | Är MFA obligatorisk för administratörer? | Påverkar hotanalys och incidentbedömning. | Hög | MediNova / IT-leverantör | 2026-12-07 | Open |
-| U-002 | Vem och hur ingriper vid avbrott? | Kritisk information vid larm | Hög | MediNova/IT-leverantör | 2026-12-07 | Open |
+| U-001 | Är MFA obligatorisk för administratörer? | Påverkar hotanalys och incidentbedömning. | Hög | MediNova / IT-leverantör | 2026-12-07 | Öppen |
+| U-002 | Vem och hur ingriper vid avbrott? | Kritisk information vid larm | Hög | MediNova/IT-leverantör | 2026-12-07 | E-003 / Granskad |
+| U-003 | Om betalsystemet påverkas av ett avbrott. Hur väljer kliniken att ta emot betalningar? | Kan inte kliniken ta emot betalningar så kan inga tider bokas och klienter missar att få hjälp | Hög | MediNova/Workshop 1 | 2026-12-11 | Öppen |
+| U-004 | Ingen kund kommer åt att boka tider. Hur ska klienter kunna boka? | Utan en backup-plan för att ta emot bokningar missar kliniken viktiga kunder | Hög | MediNova/Workshop 1 | 2026-12-11 | Öppen |
 | | | | | | | |
 | | | | | | | |
 | | | | | | | |
