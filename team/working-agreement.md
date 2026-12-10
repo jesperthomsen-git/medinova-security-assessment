@@ -20,6 +20,45 @@ Vi fattar beslut demokratiskt och respekterar varandras åsikter.
 - Vi använder en gemensam task board.
 - Arbetet ska vara granskat, källbelagt där det behövs och spårbart innan det betraktas som färdigt.
 
+
+### Scrum Team
+
+```mermaid
+---
+config:
+  layout: elk
+---
+
+flowchart TB
+    SM["Scrum Master <br> Hästarna"]
+    SR["Srum Researcher <br> Edvin, Stefan & Ludvig"]
+    SD["Scrum DevOps <br> Ludvig & Stefan"]
+    SQ["Scrum QA <br> Jesper"]
+    
+    %%Researcher
+    R["Research <br> Ludvig & Edvin"]
+    A["Analysis <br> Stefan & Edvin"]
+  
+    %%Devops
+    O["Development <br> Ludvig"]
+    P["Planner <br> Stefan"]
+    
+    %%QA
+    TW["Technical Writing"]
+    T["Testing"]
+
+    SM --> SR
+    SM --> SD
+    SM --> SQ
+    SR --> R
+    SR --> A
+    SD --> O
+    SD --> P
+    SQ --> TW
+    SQ --> T
+```
+--- 
+
 ## GitHub och branchstrategi
 
 - Varje gruppmedlem arbetar på sin egen branch.
