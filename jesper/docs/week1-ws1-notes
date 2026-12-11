@@ -124,10 +124,10 @@ Hårdrockslåtar, högst olämpligt
 Utbrett spridning på gott och ont
 Det finns riktlinjer som finns om AI chat
 Osäkert om dokumentation finns
-Extern IT informerar att om man använder gratis versionen
-Ger upp äganderätten i skrivverktygen sålänge man inte har betalt abonnemang
+Extern IT informerar att om man använder gratis versionen tillhör AI företaget }
+Ger upp äganderätten i skrivverktygen sålänge man inte har betalt abonnemang   }
 Finns oro kring om information, patientsäkerheten hotas, ovissheten
-Konstiga information från chatbots
+Konstig information från chatbots
 Klinikinformation via sms, osäkra sms, scams, inte klickat på dessa
 Dem har blivit upplärda inom basic IT säkerhet
 Aktiv i 4 regioner, skåne, västra götaland och stockholm?
@@ -173,40 +173,37 @@ Aktiv i 4 regioner, skåne, västra götaland och stockholm?
 3. Diagnostikutrustning.
 
 
-
-| Intressent                      | Typ                | Relevans           |
-| ------------------------------- | ------------------ | ------------------ |
-| patienter |  |  |
-| Ledningen |||
-| administrativ personal |||
-| Klinisk personal |||
-| IT externt |||
-| Betaltjänstleverantör |||
-| Myndigheter |||
-
+## **Asset inventory**
  
- 
- pga F kassa & 1177
+| ID      | Asset                           | Why valuable?                                                  | Owner / stakeholder          | C / I / A | Consequence                                                                | Unknowns                                |
+| ------- | ------------------------------- | -------------------------------------------------------------- | ---------------------------- | --------- | -------------------------------------------------------------------------- | --------------------------------------- |
+| AST-001 | Patientjournaler                | Vitala för säker vård och korrekta medicinska beslut           | Klinisk personal             | H/H/H     | Integritetsintrång, felaktiga medicinska beslut och fördröjd vård          | U-005, U-006                            |
+| AST-002 | Patientinformation              | Möjliggör korrekt och säker patienthantering                   | Patienter, klinisk personal  | H/H/H     | Integritetsintrång och felaktig patienthantering                           | Åtkomst och lagring                     |
+| AST-003 | Användaridentiteter             | Möjliggör identifiering och behörighetsstyrd åtkomst           | Personal, IT-leverantör      | H/H/H     | Obehörig åtkomst eller förlorad systemåtkomst                              | MFA och behörigheter                    |
+| AST-004 | Systemkonfigurationer           | Möjliggör säker och stabil systemdrift                         | IT-leverantör, ledning       | H/H/H     | Säkerhetsbrister och driftstörningar                                       | Konfigurationsansvar                    |
+| AST-005 | Patientportal                   | Ger patienter tillgång till digitala vårdtjänster              | Patienter                    | H/H/M     | Informationsläckage, felaktiga uppgifter och otillgängliga patienttjänster | Autentisering och integrationer         |
+| AST-006 | Journalsystem                   | Tillåter klinisk personal att behandla journaler               | Klinisk personal             | H/H/H     | Försämrad patientsäkerhet och vårdstörningar                               | Lagring och systemberoenden             |
+| AST-007 | Microsoft 365                   | Tjänst som underlättar dokumentation och behandling            | Personal, ledning            | H/H/M     | Informationsläckage och kommunikationsstörningar                           | Behörigheter och användningsområden     |
+| AST-008 | Uppkopplad diagnostikutrustning | Vital komponent som hjälper att ställa korrekta diagnoser      | Klinisk personal, patienter  | M/H/H     | Felaktiga provresultat och fördröjda undersökningar                        | Nätverksberoende och offlinefunktion    |
+| AST-009 | Kontinuitetsförmåga             | Möjliggör fortsatt patientvård vid verksamhetsstörningar       | Ledning, personal, patienter | M/H/H     | Förlängda verksamhetsavbrott och vårdstörningar                            | Reservrutiner och återställningsförmåga |
+
+
+
+## intressenter (stakeholder)
+
+| Intressent             | Typ    | Relevans                                          |
+| ---------------------- | ------ | ------------------------------------------------- |
+| Patienter              | Extern | Mottagare av MediNovas vårdtjänster.              |
+| Ledningen              | Intern | Ansvarar för verksamhetens styrning och beslut.   |
+| Administrativ personal | Intern | Hanterar verksamhetens administrativa arbete.     |
+| Klinisk personal       | Intern | Utför patientnära vård och undersökningar.        |
+| IT-leverantör          | Extern | Ansvarar för delar av MediNovas IT-drift.         |
+| Betaltjänstleverantör  | Extern | Möjliggör betalningar för verksamhetens tjänster. |
+| Myndigheter            | Extern | Ställer regulatoriska krav och utövar tillsyn.    |
 
 
 
 
-## Asset inventory
-| ID  | Asset  | Why valuable?  | Owner / stakeholder | C / I / A | Consequence  | Unknowns  |
-| :---- | :---- | :---- | :---- | :---- | :---- | :---- |
-| AST-001 |  |  |  |  |  |  |
-|  |  |  |  |  |  |  |
-|  |  |  |  |  |  |  |
-|  |  |  |  |  |  |  |
-
-* Checkpoint: kan vi försvara prioriteringen?
-- Är detta en asset eller bara en teknisk komponent?
-- Vilken business service beror på den?
-- Vem påverkas om den röjs, ändras eller försvinner?
-- Vilken CIA-dimension driver prioriteringen?
-- Vilken information saknas för en säkrare bedömning?
-
-### Reflektion assets
 
 
 
