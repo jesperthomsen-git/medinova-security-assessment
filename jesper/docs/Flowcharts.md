@@ -2,6 +2,8 @@
 
 
 ## Patientens åtkomst till labbsvar
+Övningsdiagram – ej verifierat
+
 ```mermaid
 ---
 config:
@@ -41,7 +43,7 @@ flowchart TB
 ```
 
 
-## Asset Diagram (STRIDE Analys)
+## Asset Diagram (STRIDE Analys) - E-008
 
 ```mermaid
 ---
