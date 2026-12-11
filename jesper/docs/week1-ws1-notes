@@ -168,24 +168,46 @@ Aktiv i 4 regioner, skåne, västra götaland och stockholm?
 
 ### **Förslag på tre prioriterade tillgångar**
 
-1. Patientjournaler.
-2. Användaridentiteter.
-3. Diagnostikutrustning.
+1. AST-001 Patientjournaler H/H/H
+- C Exponering av känsliga patientuppgifter kan innebära allvarliga integritetsintrång
+- I Journaler som innehåller felaktig information kan leda till fel behandling eller diagnoser
+- A Utan tillgång till journal kan leda till förseningar eller äventyra patientens hälsa
+
+2. AST-003 Användaridentiteter H/H/H
+- C Läckta användaridentiteter kan innebära systemintrång och äventyra säkerhetsbilden av verksamheten
+  - AI: Läckta autentiseringsuppgifter kan möjliggöra obehörig åtkomst till verksamhetens system.
+  - Resonemang: Skapade en för bred förklaring, AI hjälpte att fokusera på vad som behöver prioriteras
+  
+- I Om användaridentiteter blir manipulerade kan detta skapa kritiska tillgångar onåbara, både externt och internt
+  - AI: Manipulerade användaridentiteter eller behörigheter kan ge obehöriga tillgång till känslig information eller frånta behöriga användare deras åtkomst.
+  - Resonemang: Jag var för bred i min förklaring, även om mitt resonemang var delvis korrekt.
+  
+- A Om nätverket går ner eller om systemer är nere kan detta påverka verksamhetens tjänster både genom försening men också viktiga tjänster
+  - AI: Otillgängliga identitets- och autentiseringstjänster kan hindra personalen från att komma åt verksamhetskritiska system.
+  - Resonemang: jag fokuserade mer på om systemfunktioner mer än ämnet om användaridentitet
+
+3. AST-008 Diagnostikutrustning M/H/H
+Medel är en preliminär klassning eftersom det ännu är okänt vilken känslig information diagnostikutrustningen lagrar och behandlar.
+- C Exponering av diagnostikutrustning från otillåtna aktörer kan skapa oförlitlighet mot verksamheten
+- AI: Obehörig åtkomst till diagnostikutrustning kan exponera patientuppgifter, provresultat eller känsliga systemkonfigurationer.
+- Resonemang: Min värdering var för bred mot verksamheten, inte vem som direkt blir påverkad
+- I Om diagnostikutrustningen blir otillåtet förändrat kan detta innebära felaktiga diagnoser eller patientbedömningar
+- A Om utrustningen inte är tillgänglig kan inte diagnoser bli utförda på rätt sätt och kan äventyra patientens hälsa eller försening.
 
 
 ## **Asset inventory**
  
-| ID      | Asset                           | Why valuable?                                                  | Owner / stakeholder          | C / I / A | Consequence                                                                | Unknowns                                |
-| ------- | ------------------------------- | -------------------------------------------------------------- | ---------------------------- | --------- | -------------------------------------------------------------------------- | --------------------------------------- |
-| AST-001 | Patientjournaler                | Vitala för säker vård och korrekta medicinska beslut           | Klinisk personal             | H/H/H     | Integritetsintrång, felaktiga medicinska beslut och fördröjd vård          | U-005, U-006                            |
-| AST-002 | Patientinformation              | Möjliggör korrekt och säker patienthantering                   | Patienter, klinisk personal  | H/H/H     | Integritetsintrång och felaktig patienthantering                           | Åtkomst och lagring                     |
-| AST-003 | Användaridentiteter             | Möjliggör identifiering och behörighetsstyrd åtkomst           | Personal, IT-leverantör      | H/H/H     | Obehörig åtkomst eller förlorad systemåtkomst                              | MFA och behörigheter                    |
-| AST-004 | Systemkonfigurationer           | Möjliggör säker och stabil systemdrift                         | IT-leverantör, ledning       | H/H/H     | Säkerhetsbrister och driftstörningar                                       | Konfigurationsansvar                    |
-| AST-005 | Patientportal                   | Ger patienter tillgång till digitala vårdtjänster              | Patienter                    | H/H/M     | Informationsläckage, felaktiga uppgifter och otillgängliga patienttjänster | Autentisering och integrationer         |
-| AST-006 | Journalsystem                   | Tillåter klinisk personal att behandla journaler               | Klinisk personal             | H/H/H     | Försämrad patientsäkerhet och vårdstörningar                               | Lagring och systemberoenden             |
-| AST-007 | Microsoft 365                   | Tjänst som underlättar dokumentation och behandling            | Personal, ledning            | H/H/M     | Informationsläckage och kommunikationsstörningar                           | Behörigheter och användningsområden     |
-| AST-008 | Uppkopplad diagnostikutrustning | Vital komponent som hjälper att ställa korrekta diagnoser      | Klinisk personal, patienter  | M/H/H     | Felaktiga provresultat och fördröjda undersökningar                        | Nätverksberoende och offlinefunktion    |
-| AST-009 | Kontinuitetsförmåga             | Möjliggör fortsatt patientvård vid verksamhetsstörningar       | Ledning, personal, patienter | M/H/H     | Förlängda verksamhetsavbrott och vårdstörningar                            | Reservrutiner och återställningsförmåga |
+| ID      | Asset                           | Why valuable?                                                  | Owner / stakeholder          | C / I / A | Consequence                                                                | Unknowns                                | Source / Evidence
+| ------- | ------------------------------- | -------------------------------------------------------------- | ---------------------------- | --------- | -------------------------------------------------------------------------- | --------------------------------------- | ------------------------|
+| AST-001 | Patientjournaler                | Vitala för säker vård och korrekta medicinska beslut           | Klinisk personal             | H/H/H     | Integritetsintrång, felaktiga medicinska beslut och fördröjd vård          | U-005, U-006                            |  |
+| AST-002 | Patientinformation              | Möjliggör korrekt och säker patienthantering                   | Patienter, klinisk personal  | H/H/H     | Integritetsintrång och felaktig patienthantering                           | Åtkomst och lagring                     |  |
+| AST-003 | Användaridentiteter             | Möjliggör identifiering och behörighetsstyrd åtkomst           | Personal, IT-leverantör      | H/H/H     | Obehörig åtkomst eller förlorad systemåtkomst                              | MFA och behörigheter                    |  |
+| AST-004 | Systemkonfigurationer           | Möjliggör säker och stabil systemdrift                         | IT-leverantör, ledning       | H/H/H     | Säkerhetsbrister och driftstörningar                                       | Konfigurationsansvar                    |  |
+| AST-005 | Patientportal                   | Ger patienter tillgång till digitala vårdtjänster              | Patienter                    | H/H/M     | Informationsläckage, felaktiga uppgifter och otillgängliga patienttjänster | Autentisering och integrationer         |  |
+| AST-006 | Journalsystem                   | Tillåter klinisk personal att behandla journaler               | Klinisk personal             | H/H/H     | Försämrad patientsäkerhet och vårdstörningar                               | Lagring och systemberoenden             |  |
+| AST-007 | Microsoft 365                   | Tjänst som underlättar dokumentation och behandling            | Personal, ledning            | H/H/M     | Informationsläckage och kommunikationsstörningar                           | Behörigheter och användningsområden     |  |
+| AST-008 | Uppkopplad diagnostikutrustning | Vital komponent som hjälper att ställa korrekta diagnoser      | Klinisk personal, patienter  | M/H/H     | Felaktiga provresultat och fördröjda undersökningar                        | Nätverksberoende och offlinefunktion    |  |
+| AST-009 | Kontinuitetsförmåga             | Möjliggör fortsatt patientvård vid verksamhetsstörningar       | Ledning, personal, patienter | M/H/H     | Förlängda verksamhetsavbrott och vårdstörningar                            | Reservrutiner och återställningsförmåga |  |
 
 
 
@@ -200,11 +222,6 @@ Aktiv i 4 regioner, skåne, västra götaland och stockholm?
 | IT-leverantör          | Extern | Ansvarar för delar av MediNovas IT-drift.         |
 | Betaltjänstleverantör  | Extern | Möjliggör betalningar för verksamhetens tjänster. |
 | Myndigheter            | Extern | Ställer regulatoriska krav och utövar tillsyn.    |
-
-
-
-
-
 
 
 
