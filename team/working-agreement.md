@@ -45,7 +45,7 @@ flowchart TB
     
     %%QA
     TW["Technical Writing"]
-    RW["Testing"]
+    RW["Quality review"]
     T["Testing"]
 
     SM --> SR
