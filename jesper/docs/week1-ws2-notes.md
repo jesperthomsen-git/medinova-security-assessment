@@ -41,7 +41,7 @@ flowchart TB
 ```
 
 
-## Asset Diagram (SRIDE Analys)
+## Asset Diagram (STRIDE Analys)
 
 ```mermaid
 ---

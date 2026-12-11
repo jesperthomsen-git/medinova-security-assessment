@@ -41,7 +41,7 @@ flowchart TB
 ```
 
 
-## Asset Diagram (SRIDE Analys)
+## Asset Diagram (STRIDE Analys)
 
 ```mermaid
 ---
@@ -87,35 +87,60 @@ flowchart TB
     end
 
 
-    PP --> RP
-    RP --> ID
+    PP <--> RP
+    DMZ <--> |F2| TRS
 
     IT --> ADM
-    ADM --> APP
+    ADM <--> |F4| APP
 
 
-    P --> Internet
-    IT --> Internet
+    P <--> Internet
+    IT <--> Internet
 
 
-    ID <--> MAIL
+    ID <--> |F3| MAIL
     ID --> ACS
     ID --> PDR
 
     SEC --> DATA
 
-    SEC <--> APP
+    SEC <--> |F7| APP
+    APP <--> |F8| BS
+    BS <--> |F9| KMS
+    DB <--> |F9| KMS
+    P <--> |F10| ID
+    IT <--> |F10| ID
 
     Internet["Internet"]
 
     %%Till DMZ
-    Internet --> PP
+    Internet <--> |F1| DMZ
 
-    EHR <--> PDR
-    PDR <--> ACS
+    EHR <--> |F5| PDR
+    PDR <--> |F6| ACS
 
     DB --> BS
-    BS --> KMS
+
+
+    subgraph DF["Data flows – Evidence E-008"]
+        FLOWS["F1: Internet ↔ Patient portal<br>
+        F2: DMZ ↔ Internal network<br>
+        F3: Identity provider ↔ Email<br>
+        F4: Supplier/Admin ↔ Internal network<br>
+        F5: EHR ↔ Patient data repository<br>
+        F6: Repository ↔ Appointment services<br>
+        F7: Internal systems ↔ Logging & monitoring<br>
+        F8: Internal systems ↔ Backup storage<br>
+        F9: Key management ↔ Databases/Backups<br>
+        F10: Users ↔ Identity provider"]
+    end
+
+    subgraph UNK["Unknowns"]
+        PAYMENT["U-006: Externt betalsystem <br>
+        Integration och data flows(DF) ligger under unknown U-006 i living documents.<br>
+        Informationsluckan U-006 identifierades eftersom betaltjänsten inte finns representerad i E-008 (lärarens systemdiagram)."]
+    end
+
 
 %% Skapad av: Jesper Thomsen
 %% Datum: 2026-12-10
