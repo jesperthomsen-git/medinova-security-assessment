@@ -31,7 +31,7 @@ config:
 
 flowchart TB
     SM["Scrum Master <br> Hästarna"]
-    SR["Srum Researcher <br> Edvin, Stefan & Ludvig"]
+    SR["Scrum Researcher <br> Edvin, Stefan & Ludvig"]
     SD["Scrum DevOps <br> Ludvig & Stefan"]
     SQ["Scrum QA <br> Jesper"]
     
@@ -45,6 +45,7 @@ flowchart TB
     
     %%QA
     TW["Technical Writing"]
+    RW["Testing"]
     T["Testing"]
 
     SM --> SR
@@ -56,6 +57,7 @@ flowchart TB
     SD --> P
     SQ --> TW
     SQ --> T
+    SQ --> RW
 ```
 --- 
 
