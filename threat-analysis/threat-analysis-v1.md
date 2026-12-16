@@ -170,4 +170,16 @@ T-003 har hög konsekvens (patientsäkerhet) men kräver redan åtkomst internt,
 
 ## Övrig feedback
 - Analysen är tydlig och följer threat record-mallen. Flödestabellerna med "vad skickas" och trust boundary per steg gör det lätt att följa.
-- Bra att okänt är markerat per threat i stället för att fyllas i med antaganden.
+- Bra att okänt är markerat per threat i stället för att fyllas i med antaganden.  
+
+### Feedback från granskande grupp
+
+| Hot | Feedback |
+|---|---|
+| T-001 | Tydligt. Ny fakta från IT-driftschefen 16/12: patienter loggar in med **personnummer + lösenord, inget BankID**, och "kom ihåg mig" gäller i 30 dagar. Det höjer sannolikheten, och unknown om MFA blir delvis besvarad. |
+| T-002 | Bra scenario och skydd. Kategorin går att försvara: IDOR kallas ofta *horisontell* privilege escalation, och ni hänvisar till STRIDE.pdf. Var tydliga med att patienten inte får högre *roll*, bara andras data. |
+| T-005 | Unknown om AD eller Entra ID är besvarad enligt IT-driftschefen: patienter går via **Entra ID i molnet**, personal via AD internt, och de synkas. Då ligger avbrottsrisken delvis hos Microsoft. |
+| T-006 | Starkt. Förutsättning 1 ("portalen komprometteras") saknar *hur*, till exempel via en sårbarhet i webbapplikationen. Att portalen ligger före WAF och möter internet ofiltrerat stärker sannolikheten. |
+| Topp 3 | Motiveringen är kvalitativ. Lägg gärna till sannolikhet × konsekvens (1–5), så att prioriteringen går att jämföra. Det kommer på torsdag ändå. |
+| T-003 | Kan hänvisa till incidenten på MediNova-kortet (komprometterat personalkonto) som stöd för förutsättning 1. |
+
