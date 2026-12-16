@@ -46,10 +46,10 @@ flowchart LR
 | TB-2 | DMZ → Internt nät | Steg 2 och 5 (F2/F10) | Portalen är exponerad mot internet, internt nät får inte lita blint på den. |
 | TB-3 | Identitet ändras | Steg 5 | Patienten går från okänd till autentiserad (token skapas). |
 
-## Fact / Assumption / Unknown
+## Evidence / Assumption / Unknown
 
 | Typ | Innehåll |
 |---|---|
-| Fact | Flödet och stegen 1–6 enligt Data flows.pdf. A06 hanterar login, MFA och tokens (F10). |
+| Evidence | Flödet och stegen 1–6 enligt Data flows.pdf. A06 hanterar login, MFA och tokens (F10). |
 | Assumption | Användarkonto-databasen ligger i A12. Inloggningar loggas till SIEM (F7). |
 | Unknown | Används A06 för patienter eller bara personal? Har patienter MFA? Hur länge gäller token och var lagras den? |
