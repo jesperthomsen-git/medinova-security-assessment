@@ -122,3 +122,52 @@ T-003 har hög konsekvens (patientsäkerhet) men kräver redan åtkomst internt,
 - Vad loggas via F7?
 - Vilket protokoll används på F1 och F2 (HTTPS/TLS)?
 - Ska Management network (IT-leverantör E-001) analyseras i nästa iteration? Utanför nuvarande scope.
+
+
+# Peer review – Alladinarnas tre prioriterade threats
+
+**Granskande grupp:** Team Hästarna
+**Granskad grupp:** Alladinarna
+**Datum:** 2026-12-16
+**Underlag:** Alladinarna, "Peer review – tre prioriterade hot" (P-1, P-2, P-3)
+
+## Lärarens frågor
+
+| Threat | Begriplig? | Trovärdig? | Rätt STRIDE-kategori? |
+|---|---|---|---|
+| P-1 Spoofing | Ja | Ja | Ja |
+| P-2 Information Disclosure | Ja | Ja | Delvis (se feedback) |
+| P-3 Tampering | Delvis (se feedback) | Ja | Ja |
+
+## Checklista (studieguiden)
+
+| Kontrollfråga | P-1 | P-2 | P-3 |
+|---|---|---|---|
+| Beskriver scenariot vad en angripare eller obehörig gör? | Klart | Klart | Klart |
+| Är hotet rimligt utifrån MediNova-fakta? | Klart | KLart | Klart |
+| Går det att peka ut i flödet/diagrammet? | Klart | Klart | Klart |
+| Är förutsättningarna begripliga? | Klart | Klart | Delvis |
+| Framgår konsekvensen för patient, information eller verksamhet? | Klart | Klart | Klart |
+| Passar STRIDE-kategorin och går den att försvara? | Klart | Delvis | Klart |
+| Har gruppen undvikit påhittade tekniska detaljer? | Klart | Klart | Klart |
+| Minskar skyddet just detta scenario? | Klart | Klart | Klart |
+
+## Feedback per threat
+
+### P-1 – Angripare loggar in som patient (Spoofing)
+- **Styrka:** Tydligt och väl motiverat att personnummer inte är hemligt, vilket gör sannolikhet 4 rimlig.
+- **Förslag:** En spärr efter felaktiga försök kan missbrukas för att låsa ute riktiga patienter (Denial of Service). Tidsbegränsad spärr, som ni skriver, är bättre än permanent spärr.
+- **Förslag:** Att token gäller längre med "kom ihåg mig" skulle kunna bli ett eget hot (stulen eller kvarlämnad token).
+
+### P-2 – Patient byter patient-ID och ser andras labbsvar (Information Disclosure)
+- **Styrka:** Mycket bra att ni påpekar att en WAF inte stoppar detta, eftersom förfrågan ser normal ut. Skyddet (patient-ID hämtas från token) adresserar exakt scenariot.
+- **Kategori:** Information Disclosure går att försvara, men STRIDE.pdf placerar IDOR under Elevation of Privilege. Överväg "Elevation of Privilege (+ Information Disclosure)", eller motivera varför ni valt I.
+- **Förslag:** Uppgiften att en patient ska ha sett en annan patients journal är obekräftad. Lägg den som unknown i A/E/U så att den inte påverkar poängsättningen.
+
+### P-3 – Admin eller kapat konto ändrar ett labbsvar (Tampering)
+- **Styrka:** Bra koppling till patientsäkerhet, och versionshistorik är ett bra återställningsskydd.
+- **Förslag:** Scenariot blandar tre aktörer (leverantörens admin, insider och kapat personalkonto). Välj en aktör, eller dela upp i flera threats, så blir attack path och förutsättningar tydligare.
+
+## Övrig feedback
+- Analysen är tydlig och följer threat record-mallen. Flödestabellerna med "vad skickas" och trust boundary per steg gör det lätt att följa.
+- Bra att okänt är markerat per threat i stället för att fyllas i med antaganden.
