@@ -9,12 +9,12 @@
 
 | ID | STRIDE | Flow | Kort beskrivning | Prioriterad |
 |---|---|---|---|---|
-| T-001 | Spoofing | Flow 1 | Angripare loggar in med stulet patientlösenord | ✅ Topp 3 |
-| T-002 | Elevation of Privilege (+ Information Disclosure) | Flow 2 | Patient ändrar patient-ID och ser annans labbsvar (IDOR) | ✅ Topp 3 |
+| T-001 | Spoofing | Flow 1 | Angripare loggar in med stulet patientlösenord | Topp 3 |
+| T-002 | Elevation of Privilege (+ Information Disclosure) | Flow 2 | Patient ändrar patient-ID och ser annans labbsvar (IDOR) | Topp 3 |
 | T-003 | Tampering | Flow 2 | Labbsvar ändras obehörigt | |
 | T-004 | Repudiation | Flow 2 | Åtkomst till labbsvar kan inte bevisas | |
 | T-005 | Denial of Service | Flow 1 | Identity provider otillgänglig, ingen kan logga in | |
-| T-006 | Elevation of Privilege | Flow 2 | Komprometterad portal hämtar valfri patients data | ✅ Topp 3 |
+| T-006 | Elevation of Privilege | Flow 2 | Komprometterad portal hämtar valfri patients data | Topp 3 |
 | T-007 | Information Disclosure | Flow 2 | Labbsvar avlyssnas på vägen till patienten | |
 
 ---
