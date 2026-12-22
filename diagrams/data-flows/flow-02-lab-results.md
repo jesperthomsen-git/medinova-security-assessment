@@ -1,6 +1,6 @@
 # Flow 2 – Patient views laboratory results
 
-**Källa:** Data flows.pdf (flöde 2), MediNova Asset Diagram (A01–A16, F1–F10).
+**Källa:** Data flows.pdf (flöde 2), MediNova Asset Diagram (A01–A16, F1–F10). Ordningen Internet → Patientportal → WAF → internt nät följer referensmodellen.
 **Syfte:** Analysbart dataflöde för STRIDE (16/12). Komponentnamn följer gruppens systemdiagram. [PU] = personuppgifter/hälsodata (känslig data).
 
 ```mermaid
@@ -14,8 +14,8 @@ flowchart LR
     end
 
     subgraph DMZ["DMZ – lägre tillit"]
-        A05["A05 Reverse proxy / WAF"]
         A04["A04 Patientportal"]
+        A05["A05 Reverse proxy / WAF"]
     end
 
     subgraph INT["Internal network – betrott"]
@@ -26,13 +26,14 @@ flowchart LR
     end
 
     A01 -- "1. Request labbsvar + token (F1)" --> I
-    I --> A05
-    A05 --> A04
-    A04 -- "2. Request till EHR (F2)" --> A08
+    I --> A04
+    A04 -- "2. Request till EHR" --> A05
+    A05 -- "(F2)" --> A08
     A08 --> AUTHZ
     AUTHZ -- "3. Hämta labbinfo" --> A12
     A12 -- "4. Labbsvar [PU]" --> A08
-    A08 -- "5. Labbsvar [PU] (F2)" --> A04
+    A08 -- "5. Labbsvar [PU] (F2)" --> A05
+    A05 --> A04
     A04 -- "6. Visar labbsvar [PU] (F1)" --> A01
     A08 -. "Åtkomsthändelse (F7, antagande)" .-> A15
 
