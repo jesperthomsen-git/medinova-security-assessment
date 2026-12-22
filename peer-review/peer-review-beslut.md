@@ -1,0 +1,14 @@
+# Peer review – våra beslut
+
+**Feedback från:** Alladinarna (2026-12-16)
+**Gäller:** Team Hästarnas Threat Analysis v1
+**Status:** Förslag, ska godkännas av gruppen.
+
+| # | Threat | Feedback (kort) | Beslut | Motivering | Vad vi gjorde |
+|---|---|---|---|---|---|
+| 1 | T-001 | Ny uppgift från IT-driftschefen: patienter loggar in med personnummer + lösenord, inget BankID, och "kom ihåg mig" gäller i 30 dagar. Höjer sannolikheten. | **Revise** | Vi håller med om att det höjer sannolikheten, eftersom personnumret inte är hemligt och bara lösenordet skyddar. Men det är klientens uppgift och inte kontrollerat, så vi markerar det så. Att BankID inte används betyder inte säkert att ingen MFA finns, så frågan om MFA är bara delvis besvarad. | Lade in E-016 och E-017 i T-001. P3 är nu "delvis besvarat". Nytt skydd C3 (kortare "kom ihåg mig"). |
+| 2 | T-002 | Kategorin går att försvara (horisontell privilege escalation). Var tydliga med att patienten inte får högre roll, bara andras data. | **Accept** | Det stämmer. Patienten blir inte admin utan når andra patienters data på samma nivå. Det gör kategorin tydligare. | Lade till en mening om horisontell privilege escalation i T-002. |
+| 3 | T-005 | Patienter loggar in via Entra ID i molnet, personal via AD internt, och de synkas. Avbrottsrisken ligger delvis hos Microsoft. | **Accept** | Det besvarar vår unknown om AD eller Entra ID. Det är klientens uppgift och inte kontrollerat. | U-011 delvis besvarad (E-018). Används också i T-001. T-005 uppdateras när den tas upp i Risk Register. |
+| 4 | T-006 | Förutsättning 1 (portalen komprometteras) saknar hur, t.ex. en sårbarhet i webbapplikationen. Att portalen ligger före WAF:en stärker sannolikheten. | **Revise** | Vi lägger till "t.ex. en sårbarhet i webbapplikationen" som exempel och att portalen ligger före WAF:en, vilket är fakta enligt asset-diagrammet. Men vi skriver inte vilken sårbarhet, eftersom vi inte vet det och inte vill hitta på. | P1 i T-006 omskriven och fortfarande märkt ANTAGANDE. |
+| 5 | Topp 3 | Motiveringen är bara kvalitativ. Lägg till sannolikhet × konsekvens (1–5). | **Accept** | Siffror gör det lättare att jämföra. Men de hör hemma i Risk Register, där varje värde ska ha en egen motivering. | Görs i Risk Register v1 (Sprint B), inte i threat-filerna. |
+| 6 | T-003 | Hänvisa till incidenten på MediNova-kortet (komprometterat personalkonto) som stöd för förutsättning 1. | **Accept** (efter kontroll) | Ett verkligt exempel ger bättre stöd än ett antagande. Vi måste först hitta kortet och läsa vad det faktiskt står, innan vi hänvisar till det. | Läggs in när T-003 uppdateras. |
